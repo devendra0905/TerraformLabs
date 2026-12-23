@@ -1,8 +1,8 @@
-# CentralRepoTemplate
+# TerraformLabs
 
 ## Release Notes
 ---
-**Date:** 21 December 2026
+**Date:** 23 December 2026
 
 - Initial standardized repository template setup.
 - Pre-configured centralized GitHub Actions workflows (lint, security scan, and gh-pages).
