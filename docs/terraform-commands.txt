@@ -1,0 +1,184 @@
+================================================================================
+TERRAFORM COMMANDS CHEATSHEET (BASIC TO ADVANCED)
+Repository: devendra0905/TerraformLabs
+OS Reference: Amazon Linux 2023 (EC2)
+================================================================================
+
+--------------------------------------------------------------------------------
+1. INSTALLATION & SETUP (AMAZON LINUX 2023)
+--------------------------------------------------------------------------------
+sudo yum install -y yum-utils
+  -> Installs yum-utils, which provides yum-config-manager to manage repositories.
+
+sudo yum-config-manager --add-repo https://rpm.releases.hashicorp.com/AmazonLinux/hashicorp.repo
+  -> Adds the official HashiCorp YUM repository for Amazon Linux.
+
+sudo yum -y install terraform
+  -> Installs the latest Terraform CLI package.
+
+terraform -version
+  -> Displays the installed Terraform CLI version and provider versions.
+
+terraform -install-autocomplete
+  -> Enables shell tab-autocompletion for Terraform commands.
+
+
+--------------------------------------------------------------------------------
+2. CORE WORKFLOW (INIT, FORMAT, VALIDATE, PLAN, APPLY, DESTROY)
+--------------------------------------------------------------------------------
+terraform init
+  -> Initializes a working directory: downloads providers, modules, and configures the backend.
+
+terraform init -upgrade
+  -> Upgrades installed providers and modules to the newest versions matching constraints.
+
+terraform init -reconfigure
+  -> Reconfigures the backend, ignoring any previously saved local backend configuration.
+
+terraform init -migrate-state
+  -> Reconfigures the backend and migrates existing state to the new backend (e.g., local to S3).
+
+terraform fmt
+  -> Automatically formats all .tf files in the current directory to canonical HCL style.
+
+terraform fmt -recursive
+  -> Formats .tf files in the current directory and all subdirectories (including modules).
+
+terraform fmt -check
+  -> Checks if files are properly formatted without modifying them (useful in CI/CD pipelines).
+
+terraform validate
+  -> Validates the syntax and internal consistency of configuration files without accessing remote APIs.
+
+terraform plan
+  -> Generates and displays an execution plan showing what actions Terraform will take.
+
+terraform plan -out=tfplan
+  -> Saves the execution plan to a file so the exact same plan can be applied later.
+
+terraform plan -var-file="terraform.tfvars"
+  -> Generates a plan using a specific variable values file.
+
+terraform plan -target=module.security_group
+  -> Plans changes only for a specific resource or module (use sparingly for debugging).
+
+terraform apply
+  -> Executes the changes required to reach the desired state defined in the configuration.
+
+terraform apply "tfplan"
+  -> Applies a previously saved execution plan without prompting for approval.
+
+terraform apply -auto-approve
+  -> Skips the interactive approval prompt (commonly used in automated CI/CD pipelines).
+
+terraform apply -replace="aws_instance.example"
+  -> Forces replacement (destroy and recreate) of a specific resource (replaces deprecated taint).
+
+terraform destroy
+  -> Destroys all remote infrastructure resources managed by the current Terraform configuration.
+
+terraform destroy -target=module.asg
+  -> Destroys only a specific resource or module instead of the entire stack.
+
+
+--------------------------------------------------------------------------------
+3. INSPECTION, OUTPUTS & CONSOLE
+--------------------------------------------------------------------------------
+terraform show
+  -> Displays a human-readable summary of the current state or a saved plan file.
+
+terraform show -json tfplan
+  -> Outputs a saved plan or state in JSON format for programmatic inspection or policy checks.
+
+terraform output
+  -> Prints all output values defined in the root module from the current state.
+
+terraform output security_group_id
+  -> Prints the value of a single specific output variable.
+
+terraform output -raw asg_name
+  -> Prints a raw string output without surrounding quotes (useful in shell scripts).
+
+terraform console
+  -> Opens an interactive console to test HCL expressions, functions, and variable values.
+
+terraform providers
+  -> Displays a tree of the providers required by the configuration and modules.
+
+terraform graph
+  -> Generates a visual dependency graph in DOT format for Graphviz.
+
+
+--------------------------------------------------------------------------------
+4. STATE MANAGEMENT (ADVANCED)
+--------------------------------------------------------------------------------
+terraform state list
+  -> Lists all resources currently tracked inside the Terraform state file.
+
+terraform state show module.security_group.aws_security_group.this
+  -> Displays detailed attributes of a specific resource in the current state.
+
+terraform state mv <source> <destination>
+  -> Moves/renames an item in the state file without destroying the real resource (useful during refactoring).
+
+terraform state rm <resource_address>
+  -> Removes a resource from Terraform management without deleting it from AWS.
+
+terraform state pull
+  -> Downloads and outputs the remote state file (e.g., from S3) to stdout.
+
+terraform state push <file>
+  -> Manually uploads a local state file to the remote backend (use with extreme caution).
+
+terraform refresh
+  -> Reads the real-world status of resources (note: prefer 'terraform apply -refresh-only').
+
+terraform apply -refresh-only
+  -> Updates the state file to match real-world infrastructure changes without modifying resources.
+
+terraform force-unlock <LOCK_ID>
+  -> Manually releases a stuck state lock (e.g., in DynamoDB) if a previous run crashed.
+
+
+--------------------------------------------------------------------------------
+5. IMPORTING EXISTING INFRASTRUCTURE
+--------------------------------------------------------------------------------
+terraform import <resource_address> <aws_resource_id>
+  -> Brings an already-existing AWS resource under Terraform state management.
+     Example: terraform import module.security_group.aws_security_group.this sg-0123456789abcdef0
+
+
+--------------------------------------------------------------------------------
+6. WORKSPACES (MULTI-ENVIRONMENT MANAGEMENT)
+--------------------------------------------------------------------------------
+terraform workspace list
+  -> Lists all existing workspaces (default is 'default').
+
+terraform workspace new dev
+  -> Creates and switches to a new workspace named 'dev'.
+
+terraform workspace select prod
+  -> Switches to an existing workspace named 'prod'.
+
+terraform workspace show
+  -> Prints the name of the currently selected workspace.
+
+terraform workspace delete dev
+  -> Deletes an empty workspace (you must switch out of it first).
+
+
+--------------------------------------------------------------------------------
+7. TROUBLESHOOTING & DEBUGGING
+--------------------------------------------------------------------------------
+TF_LOG=INFO terraform plan
+  -> Runs Terraform with informational logging enabled (levels: TRACE, DEBUG, INFO, WARN, ERROR).
+
+TF_LOG=DEBUG TF_LOG_PATH=./terraform-debug.log terraform apply
+  -> Saves detailed debug logs to a file for deep troubleshooting.
+
+terraform login
+  -> Retrieves and saves an API token for HCP Terraform / Terraform Cloud.
+
+terraform logout
+  -> Removes locally stored HCP Terraform / Terraform Cloud credentials.
+================================================================================
