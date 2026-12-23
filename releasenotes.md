@@ -4,9 +4,10 @@
 ---
 **Date:** 23 December 2026
 
-- Initial standardized repository template setup.
-- Pre-configured centralized GitHub Actions workflows (lint, security scan, and gh-pages).
-- Added multi-ecosystem Dependabot configuration (`dependabot.yaml`).
+- Initialized `TerraformLabs` repository from `CentralRepoTemplate` via automated workflow.
+- Pre-configured centralized GitHub Actions workflows (lint, security scan, and `gh-pages`).
+- Enabled multi-ecosystem Dependabot configuration (`dependabot.yaml`).
+- Added root Terraform setup (`providers.tf`, `variables.tf`) and the first reusable module (`modules/security_group`).
 
 ---
 
