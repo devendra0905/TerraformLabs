@@ -1,4 +1,4 @@
-# CentralRepoTemplate
+# TerraformLabs
 
 Standardized GitHub starter template pre-configured with reusable CI/CD workflows, security scanning, and automated dependency updates.
 
