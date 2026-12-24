@@ -20,7 +20,6 @@ This repository contains reusable Terraform modules and lab configurations for p
 - `main.tf` — Root module orchestration
 - `outputs.tf` — Exported infrastructure outputs
 - `.github/workflows/` — Centralized CI/CD, lint, security scan, and `gh-pages` workflows
-- `.github/dependabot.yaml` — Automated dependency updates
 - `README.md` — Project overview and documentation
 - `releasenotes.md` — Release notes and update history
 
@@ -35,3 +34,7 @@ terraform init
 terraform fmt -check
 terraform validate
 terraform plan
+
+---
+
+For any query, please contact: [singh.devops2107@gmail.com](mailto:singh.devops2107@gmail.com)
