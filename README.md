@@ -18,7 +18,7 @@ This repository contains reusable Terraform modules and lab configurations for p
 - `variables.tf` — Root input variables
 - `main.tf` — Root module orchestration
 - `outputs.tf` — Exported infrastructure outputs
-- `.github/workflows/` — Centralized CI/CD, lint, security scan, and `gh-pages` workflows
+- `.github/` — Centralized configuration and reusable GitHub Actions workflows connected to `CentralGitHubWorkflow`.
 - `README.md` — Project overview and documentation
 - `releasenotes.md` — Release notes and update history
 
