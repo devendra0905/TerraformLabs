@@ -38,6 +38,12 @@ terraform init -reconfigure
 terraform init -migrate-state
   -> Reconfigures the backend and migrates existing state to the new backend (e.g., local to S3).
 
+terraform init -backend=false
+  -> Initializes modules and providers without configuring the remote backend (useful in CI validation).
+
+terraform get -update
+  -> Downloads and updates local or remote modules referenced in the configuration.
+
 terraform fmt
   -> Automatically formats all .tf files in the current directory to canonical HCL style.
 
@@ -59,8 +65,14 @@ terraform plan -out=tfplan
 terraform plan -var-file="terraform.tfvars"
   -> Generates a plan using a specific variable values file.
 
+terraform plan -var="instance_type=t3.micro"
+  -> Overrides a single variable directly from the command line.
+
 terraform plan -target=module.security_group
   -> Plans changes only for a specific resource or module (use sparingly for debugging).
+
+terraform plan -target=module.vpc
+  -> Plans changes only for the VPC module and its dependencies.
 
 terraform apply
   -> Executes the changes required to reach the desired state defined in the configuration.
@@ -74,15 +86,21 @@ terraform apply -auto-approve
 terraform apply -replace="aws_instance.example"
   -> Forces replacement (destroy and recreate) of a specific resource (replaces deprecated taint).
 
+terraform apply -parallelism=20
+  -> Increases concurrent API operations during apply (default is 10).
+
 terraform destroy
   -> Destroys all remote infrastructure resources managed by the current Terraform configuration.
+
+terraform destroy -auto-approve
+  -> Destroys all managed resources without interactive confirmation (use carefully in labs/CI).
 
 terraform destroy -target=module.asg
   -> Destroys only a specific resource or module instead of the entire stack.
 
 
 --------------------------------------------------------------------------------
-3. INSPECTION, OUTPUTS & CONSOLE
+3. INSPECTION, OUTPUTS, PROVIDERS & CONSOLE
 --------------------------------------------------------------------------------
 terraform show
   -> Displays a human-readable summary of the current state or a saved plan file.
@@ -99,24 +117,36 @@ terraform output security_group_id
 terraform output -raw asg_name
   -> Prints a raw string output without surrounding quotes (useful in shell scripts).
 
+terraform output -json
+  -> Prints all outputs in JSON format for automation or jq parsing.
+
 terraform console
   -> Opens an interactive console to test HCL expressions, functions, and variable values.
 
 terraform providers
   -> Displays a tree of the providers required by the configuration and modules.
 
+terraform providers lock -platform=linux_amd64 -platform=darwin_arm64
+  -> Updates .terraform.lock.hcl with hashes for multiple OS platforms (helpful when sharing across Linux & macOS).
+
 terraform graph
   -> Generates a visual dependency graph in DOT format for Graphviz.
 
+terraform test
+  -> Runs built-in Terraform test files (*.tftest.hcl) to validate module logic before deployment.
+
 
 --------------------------------------------------------------------------------
-4. STATE MANAGEMENT (ADVANCED)
+4. STATE MANAGEMENT & REMOTE S3 BACKEND (ADVANCED)
 --------------------------------------------------------------------------------
 terraform state list
   -> Lists all resources currently tracked inside the Terraform state file.
 
 terraform state show module.security_group.aws_security_group.this
   -> Displays detailed attributes of a specific resource in the current state.
+
+terraform state show module.vpc.aws_vpc.this
+  -> Displays detailed attributes of the VPC created by the reusable vpc module.
 
 terraform state mv <source> <destination>
   -> Moves/renames an item in the state file without destroying the real resource (useful during refactoring).
@@ -137,7 +167,10 @@ terraform apply -refresh-only
   -> Updates the state file to match real-world infrastructure changes without modifying resources.
 
 terraform force-unlock <LOCK_ID>
-  -> Manually releases a stuck state lock (e.g., in DynamoDB) if a previous run crashed.
+  -> Manually releases a stuck state lock (e.g., in S3 lockfile or DynamoDB) if a previous run crashed.
+
+aws s3 ls s3://devendra-terraform-state-ap-southeast-2/terraformlabs/
+  -> Verifies the remote state file and native S3 lockfile (.tflock) inside the S3 backend bucket.
 
 
 --------------------------------------------------------------------------------
@@ -168,7 +201,17 @@ terraform workspace delete dev
 
 
 --------------------------------------------------------------------------------
-7. TROUBLESHOOTING & DEBUGGING
+7. REPO SYNC, CLEANUP & PRACTICAL HELPERS (TERRAFORMLABS)
+--------------------------------------------------------------------------------
+cd ~/TerraformLabs && git pull origin master
+  -> Pulls the latest module and configuration updates from GitHub before running Terraform.
+
+sed -i '/^vpc_id/d; /^subnet_ids/d' terraform.tfvars
+  -> Removes legacy undeclared variable entries (vpc_id, subnet_ids) from local terraform.tfvars to clear warnings.
+
+
+--------------------------------------------------------------------------------
+8. TROUBLESHOOTING, DEBUGGING & CLOUD AUTH
 --------------------------------------------------------------------------------
 TF_LOG=INFO terraform plan
   -> Runs Terraform with informational logging enabled (levels: TRACE, DEBUG, INFO, WARN, ERROR).
