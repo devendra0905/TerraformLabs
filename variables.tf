@@ -4,9 +4,22 @@ variable "aws_region" {
   default     = "ap-southeast-2"
 }
 
-variable "vpc_id" {
-  description = "VPC ID where the Security Group will be created"
+variable "vpc_cidr" {
+  description = "CIDR block for the VPC"
   type        = string
+  default     = "10.0.0.0/16"
+}
+
+variable "public_subnet_cidrs" {
+  description = "List of public subnet CIDR blocks"
+  type        = list(string)
+  default     = ["10.0.1.0/24", "10.0.2.0/24"]
+}
+
+variable "azs" {
+  description = "Availability zones for public subnets"
+  type        = list(string)
+  default     = ["ap-southeast-2a", "ap-southeast-2b"]
 }
 
 variable "sg_name" {
@@ -41,11 +54,6 @@ variable "instance_type" {
 variable "key_name" {
   description = "EC2 Key Pair name for SSH access"
   type        = string
-}
-
-variable "subnet_ids" {
-  description = "List of subnet IDs for the Auto Scaling Group"
-  type        = list(string)
 }
 
 variable "min_size" {
