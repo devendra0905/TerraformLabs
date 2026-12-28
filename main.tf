@@ -1,8 +1,21 @@
+module "vpc" {
+  source = "./modules/vpc"
+
+  vpc_name            = "${var.name_prefix}-vpc"
+  vpc_cidr            = var.vpc_cidr
+  public_subnet_cidrs = var.public_subnet_cidrs
+  azs                 = var.azs
+  tags = {
+    Environment = var.environment
+    Project     = "TerraformLabs"
+  }
+}
+
 module "security_group" {
   source = "./modules/security_group"
 
   sg_name     = var.sg_name
-  vpc_id      = var.vpc_id
+  vpc_id      = module.vpc.vpc_id
   environment = var.environment
 }
 
@@ -14,7 +27,7 @@ module "asg" {
   instance_type     = var.instance_type
   key_name          = var.key_name
   security_group_id = module.security_group.security_group_id
-  subnet_ids        = var.subnet_ids
+  subnet_ids        = module.vpc.public_subnet_ids
   min_size          = var.min_size
   max_size          = var.max_size
   desired_capacity  = var.desired_capacity
