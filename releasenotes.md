@@ -37,5 +37,4 @@ Verified & Cleaned Up
 - Added root Terraform setup (`providers.tf`, `variables.tf`) and the first reusable module (`modules/security_group`).
 
 ---
-
 For any query, please contact: [singh.devops2107@gmail.com](mailto:singh.devops2107@gmail.com)
