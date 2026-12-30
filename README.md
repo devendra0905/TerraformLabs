@@ -4,39 +4,39 @@ This repository contains reusable Terraform modules and lab configurations for p
 
 ## Tech Stack
 
-- Terraform (Modular IaC)
-- AWS (EC2, Auto Scaling Group, Launch Template, Security Group, CloudWatch)
-- GitHub Actions (reusable CI/CD, lint, security scan, `gh-pages`)
-- Dependabot (automated dependency updates)
+* Terraform (Modular IaC)
+* AWS (VPC, EC2, Auto Scaling Group, Launch Template, Security Group, CloudWatch, S3 Remote Backend)
+* GitHub Actions (reusable CI/CD, lint, security scan, gh-pages)
+* Dependabot (automated dependency updates)
 
 ## Repository Structure
 
-- `modules/security_group/` — Security Group rules (SSH, HTTP, NodePort)
-- `modules/asg/` — Launch Template and Auto Scaling Group
-- `modules/cloudwatch/` — CPU utilization alarms
-- `providers.tf` — AWS provider configuration (`ap-southeast-2`)
-- `variables.tf` — Root input variables
-- `main.tf` — Root module orchestration
-- `outputs.tf` — Exported infrastructure outputs
-- `.github/` — Centralized configuration and reusable GitHub Actions workflows connected to `CentralGitHubWorkflow`.
-- `README.md` — Project overview and documentation
-- `releasenotes.md` — Release notes and update history
+* `modules/vpc/` — Reusable VPC, Internet Gateway, public subnets, route table, and associations
+* `modules/security_group/` — Security Group rules (SSH, HTTP, NodePort)
+* `modules/asg/` — Launch Template and Auto Scaling Group
+* `modules/cloudwatch/` — CPU utilization alarms
+* `backend.tf` — Remote S3 backend with native state locking (`use_lockfile = true`)
+* `providers.tf` — AWS provider configuration (`ap-southeast-2`)
+* `variables.tf` — Root input variables
+* `terraform.tfvars.example` — Example variable values template
+* `main.tf` — Root module orchestration
+* `outputs.tf` — Exported infrastructure outputs
+* `docs/terraform-commands.txt` — Terraform CLI commands and workflow reference
+* `.github/` — Centralized configuration and reusable GitHub Actions workflows connected to `CentralGitHubWorkflow`
+* `README.md` — Project overview and documentation
+* `releasenotes.md` — Release notes and update history
 
 ## Branch Strategy
 
-- `master` — protected production/main branch
-- `release` — working branch for changes and Pull Requests
-- `gh-pages` — auto-generated release notes site
+* `master` — protected production/main branch
+* `release` — working branch for changes and Pull Requests
+* `gh-pages` — auto-generated release notes site
 
 ## Getting Started
 
-```bash
-terraform init
-terraform fmt -check
-terraform validate
-terraform plan
-```
-
----
+    terraform init
+    terraform fmt -check
+    terraform validate
+    terraform plan
 
 For any query, please contact: [singh.devops2107@gmail.com](mailto:singh.devops2107@gmail.com)
