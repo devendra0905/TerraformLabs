@@ -2,6 +2,12 @@
 
 ## Release Notes
 
+**Date** - **30 December 2026**
+
+- Synced `README.md` repository structure with actual modules and files (`modules/vpc/`, `backend.tf`, `terraform.tfvars.example`, and `docs/terraform-commands.txt`).
+- Updated Tech Stack section to reflect VPC provisioning and S3 remote backend with native state locking (`use_lockfile = true`).
+
+---
 **Date** - **28 December 2026**
 
 Reusable VPC Module & End-to-End Wiring (`modules/vpc`)
